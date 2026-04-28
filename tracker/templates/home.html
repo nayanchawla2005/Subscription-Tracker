@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Subscription Tracker</title>
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <!-- 🔷 Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>💳 Subscription Tracker</h1>
+        <a href="/add/" class="btn btn-primary">➕ Add Subscription</a>
+        <a href="/logout/" class="btn btn-danger">Logout</a>
+    </div>
+
+    <!-- 🔔 Alerts Section -->
+    {% for alert in alerts %}
+        <div class="alert alert-warning">
+            {{ alert }}
+        </div>
+    {% endfor %}
+
+    <!-- 📊 Dashboard -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card shadow p-3">
+                <h5>Total Monthly Spending</h5>
+                <h3 class="text-primary">₹{{ total_monthly|floatformat:2 }}</h3>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow p-3">
+                <h5>Total Yearly Spending</h5>
+                <h3 class="text-success">₹{{ total_yearly|floatformat:2 }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📦 Subscription List -->
+    <h2 class="mb-3">Your Subscriptions</h2>
+
+    <div class="row">
+        {% for sub in subscriptions %}
+        <div class="col-md-4">
+            <div class="card shadow mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">{{ sub.name }}</h5>
+
+                    <p class="card-text">
+                        💰 ₹{{ sub.cost }} <br>
+                        🔁 {{ sub.billing_cycle }} <br>
+                        📅 {{ sub.next_billing_date }} <br><br>
+
+                        <!-- 🔔 Reminder Status -->
+                        <strong>Status:</strong>
+
+                        {% if "Expired" in sub.status %}
+                            <span class="text-danger">{{ sub.status }}</span>
+                        {% elif "Due" in sub.status %}
+                            <span class="text-warning">{{ sub.status }}</span>
+                        {% else %}
+                            <span class="text-success">{{ sub.status }}</span>
+                        {% endif %}
+                    </p>
+
+                    <a href="/edit/{{ sub.id }}/" class="btn btn-warning btn-sm">Edit</a>
+                    <a href="/delete/{{ sub.id }}/"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Delete this subscription?');">
+                       Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+            <p>No subscriptions added yet.</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>
